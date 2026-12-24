@@ -153,7 +153,7 @@ final class Kit {
 
 // ------------------------------------------------------------------ people
 struct Costume { var skin = F3(0.78, 0.50, 0.36), top = F3(0.5, 0.08, 0.06), sleeve: F3? = nil, legs = F3(0.08, 0.10, 0.20), shoe = F3(0.05, 0.035, 0.03), hair = F3(0.10, 0.05, 0.03), hairStyle = 1   // 0 bald, 1 short, 2 long, 3 bun, 4 spiky, 5 curls
-    var beard: F3? = nil, robe: F3? = nil, cape: F3? = nil, hat = 0, hatColor = F3(0.5, 0.08, 0.06), topCls: Float = 108, armor = false, mask: F3? = nil, belt: F3? = F3(0.10, 0.06, 0.03), ears = false, scale: Float = 1 }      // hat: 1 beanie, 2 wide brim, 3 pointed, 4 crown, 5 helmet, 6 top hat, 7 hood
+    var beard: F3? = nil, robe: F3? = nil, cape: F3? = nil, hat = 0, hatColor = F3(0.5, 0.08, 0.06), topCls: Float = 108, armor = false, mask: F3? = nil, belt: F3? = F3(0.10, 0.06, 0.03), ears = false, scale: Float = 1, mono: F3? = nil, monoCls: Float = 107 }     // mono: carve the whole figure from one material      // hat: 1 beanie, 2 wide brim, 3 pointed, 4 crown, 5 helmet, 6 top hat, 7 hood
 struct Pose { var hip: Float = 0.80, lean: Float = 0, tilt: Float = 0, twist: Float = 0, yaw: Float = 0, nod: Float = 0, hop: Float = 0, r = F3(0.30, 0.02, -0.04), l = F3(-0.30, 0.02, -0.04), fr = F3(0.10, 0, 0), fl = F3(-0.10, 0, 0), knee: Float = 1
     var pr: Float? = nil, pl: Float? = nil, elbow: Float = 0                                // foot pitch (toes down, radians; nil works it out), and how far elbows are held back
     /// Body lengths covered by one full stride (two steps)
@@ -201,7 +201,7 @@ extension Pose {
 final class Actor {
     let kit: Kit, c: Costume; private let head: Group, body: Group, ua: Group, fa: Group, th: Group, sh: Group, ft: Group; private var cape: Group?
     init(_ k: Kit, _ c: Costume, far: Float = 1e9) {
-        kit = k; self.c = c; let st = k.st; func mk(_ f: (Mesh) -> Void) -> Group { let m = Mesh(); f(m); return st.add(m, [], far: far) }; func P(_ m: Mesh, _ q: F3, _ cl: Float) { m.paint(q.x, q.y, q.z, cl) }
+        kit = k; self.c = c; let st = k.st; func mk(_ f: (Mesh) -> Void) -> Group { let m = Mesh(); f(m); if let q = c.mono { for i in m.v.indices { let l = 0.72 + 0.5 * min(1, simd_dot(m.v[i].c.v3, F3(0.3, 0.6, 0.1)) * 2.4); m.v[i].c.x = q.x * l; m.v[i].c.y = q.y * l; m.v[i].c.z = q.z * l; m.v[i].p.w = c.monoCls } }; return st.add(m, [], far: far) }; func P(_ m: Mesh, _ q: F3, _ cl: Float) { m.paint(q.x, q.y, q.z, cl) }
         let metal = F3(0.50, 0.53, 0.60), sl = c.sleeve ?? c.top
         head = mk { m in
             P(m, c.skin, 119); m.with(T(0, 0.17, 0) * S(0.92, 1.06, 0.98)) { m.ball(0.165, 22) }; m.with(T(0, 0.10, -0.045) * S(0.80, 0.70, 0.80)) { m.ball(0.145, 16) }; m.rod(F3(0, -0.05, 0.015), F3(0, 0.08, 0.01), 0.055, 0.06, 10); m.ball(0.024, at: F3(0, 0.145, -0.170), 10)
@@ -277,6 +277,11 @@ class StoryScene: Scene {
     func story(_ s: Float, _ t: Float) {}
     func camera(_ s: Float, _ t: Float) { let c = spline(keys, t); eye = F3(c[0], c[1], c[2]); lookAt = F3(c[3], c[4], c[5]); fov = c[6] }
     func G(_ x: Float, _ z: Float) -> F3 { F3(x, ground(x, z), z) }
+    /// Worlds with several far-apart places: call `placed(i)` after building each one, then `visit(i)` every frame so only that place is drawn.
+    private var sets: [[(Group, [Inst])]] = [], setFrom = 0, shown: [Int] = []
+    func placed() { sets.append(st.groups[setFrom...].map { ($0, $0.inst) }); setFrom = st.groups.count }
+    func visit(_ i: Int) { visit([i]) }
+    func visit(_ i: [Int]) { if i == shown { return }; shown = i; for (k, q) in sets.enumerated() { for (g, v) in q { g.inst = i.contains(k) ? v : [] } } }
     /// A group whose instances are set every frame.
     func dyn(_ m: Mesh, far: Float = 1e9, shadow: Bool = true, glass: Bool = false) -> Group { let q = st.add(m, [], far: far, shadow: shadow && !glass); q.glass = glass; dyns.append(q); return q }
     func scatter(_ n: Int, _ r: inout Rng, _ x: (Float, Float), _ z: (Float, Float), _ scale: (Float, Float), sink: Float = 0, _ ok: (Float, Float) -> Bool) -> [Inst] { var q: [Inst] = [], k = 0; while q.count < n && k < n * 12 { k += 1; let a = r.f(x.0, x.1), b = r.f(z.0, z.1); if !ok(a, b) { continue }; q.append(Inst(T(a, ground(a, b) - sink, b) * RY(r.f(0, 6.28)) * S(r.f(scale.0, scale.1)), F4(r.f(), 0, 0, 0))) }; return q }

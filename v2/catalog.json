@@ -1,5 +1,77 @@
 [
  {
+  "id": "bigseven",
+  "group": "Screensavers 2.0",
+  "name": "Big Seven",
+  "when": "Robots",
+  "bundle": "BigSeven",
+  "shot": 128,
+  "description": "A 36-metre rescue robot is bolted together plate by plate in its hangar, wakes, rides the lift up into a storm, and carries a drifting ferry home over its head."
+ },
+ {
+  "id": "redtogreen",
+  "group": "Screensavers 2.0",
+  "name": "A Thousand Years on Mars",
+  "when": "Any time",
+  "bundle": "RedToGreen",
+  "shot": 112,
+  "description": "One crater, a thousand years, and a clock counting them. A rover arrives alone, then rockets, domes and a city; ice falls from the sky, rain fills a sea, and red Mars turns green."
+ },
+ {
+  "id": "dragoncup",
+  "group": "Screensavers 2.0",
+  "name": "The Dragon Cup",
+  "when": "Dragons",
+  "bundle": "DragonCup",
+  "shot": 47,
+  "description": "Eight dragon riders race one lap of the floating islands, through a waterfall, a crystal cave, a thunderhead and a fleet of airships. Number 8 starts last on the smallest dragon."
+ },
+ {
+  "id": "lastlantern",
+  "group": "Screensavers 2.0",
+  "name": "The Last Lantern",
+  "when": "Epic quest",
+  "bundle": "LastLantern",
+  "shot": 200,
+  "description": "A star falls on a village of round doors, and its smallest resident carries it across the world in a lantern: over the snow, under the mountain, past a white city under siege, to the one place it can be set free."
+ },
+ {
+  "id": "longwaydown",
+  "group": "Screensavers 2.0",
+  "name": "Dungeon Night: The Long Way Down",
+  "when": "Dungeon game show",
+  "bundle": "LongWayDown",
+  "shot": 183,
+  "description": "The galaxy's favorite game show is back with a bigger dungeon: eight floors down one enormous shaft, a frying pan, a royal fox, and a landlord made of fire."
+ },
+ {
+  "id": "insideout",
+  "group": "Screensavers 2.0",
+  "name": "The Inside of the World",
+  "when": "Life in orbit",
+  "bundle": "InsideOut",
+  "shot": 80,
+  "description": "A paper plane is thrown in a town where the ground curves up, over your head and down again. It crosses the whole inside of a spinning world, and somebody throws it back."
+ },
+ {
+  "id": "helloworld",
+  "group": "Screensavers 2.0",
+  "name": "Hello, World",
+  "when": "Inside a computer",
+  "bundle": "HelloWorld",
+  "shot": 86,
+  "description": "Somebody presses Enter. One small courier carries the message through the whole machine: past the firewall, the clock hall, the memory stacks and a very wise rubber duck."
+ },
+ {
+  "id": "stardragon",
+  "group": "Screensavers 2.0",
+  "name": "The Star Hatchling",
+  "when": "Space dragons",
+  "bundle": "StarDragon",
+  "shot": 16,
+  "description": "A robot minds an egg on a small moon. What hatches eats a comet, skims the rings with a pod of space whales, helps its own kind light a star, and comes home."
+ },
+ {
   "id": "foldcity4",
   "group": "Screensavers 2.0",
   "name": "Fold City V4",

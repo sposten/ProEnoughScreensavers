@@ -57,6 +57,14 @@ Moving cameras, GPU simulation and HDR light instead of props in formation. Shar
 | Away Team | 150 s: bridge, beam down, glowing forest, giant friend, a fluffy problem | Story kit |
 | The Wizard Is Out | 150 s: brooms, flying books, cauldron, giant frog, baby dragon, a quick tidy-up | Story kit |
 | Time Tub | 154 s: workshop, T. rex chase, floating pyramid blocks, pirate battle, the future, a stowaway | Story kit |
+| The Last Lantern | 246 s: village, snow ridge, the deep halls, river city, beacons, siege, fire mountain, home | Story kit |
+| Dungeon Night: The Long Way Down | 214 s: kitchens, spore club, goblin rail, library, cold storage, petting zoo, robot works, treasury | Story kit |
+| The Inside of the World | 176 s: town, river, weightless middle, night, the other side of the sky, and back | Story kit |
+| Hello, World | 178 s: the bus, firewall, clock hall, memory lane, the duck, triangles, the screen | Story kit |
+| The Star Hatchling | 180 s: hatching, comet, rings and whales, lighting a star, home | Story kit |
+| A Thousand Years on Mars | 166 s: rover, first base, city, ice and rain, a sea, forests, the year 1000 | Story kit |
+| The Dragon Cup | 164 s: the grid, waterfall, crystal cave, storm, sky fleet, old arches, a photo finish | Story kit |
+| Big Seven | 172 s: assembly, the pilot, wake-up, lift, wading out, the rescue, harbour at dawn | Story kit |
 
 Round 4 (26 savers: V2s of the remaining 17 themes and nine new stories) runs on the story kit: `Engine/Kit.swift` + `kit.metal` add detailed models (`Models/*.kit`, baked in Blender), people with poses, faces and hair, numbered dice, 3D text and a comic-book print mode (`Look.comic`).
 - A story saver subclasses `StoryScene`: `cycle`, camera `keys`, `build()` and `story(s, t)`. Kit models face -z; place moving ones with `facing` or `track` so they travel nose first.

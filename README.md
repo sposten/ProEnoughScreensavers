@@ -1,13 +1,13 @@
 # Pro Enough Screensavers: source
 
-The source of 68 free 3D screensavers by Sam Posten, ProEnough LLC. To install the finished screensavers, see
-[All 68 Free Screensavers for Windows and Mac](https://proenough.com/posts/all-screensavers-windows-mac/).
+The source of 76 free 3D screensavers by Sam Posten, ProEnough LLC. To install the finished screensavers, see
+[All 76 Free Screensavers for Windows and Mac](https://proenough.com/posts/all-screensavers-windows-mac/).
 
 | Folder | What is in it |
 | :--- | :--- |
 | `classic/` | The original 22, for Windows: C# and OpenGL 3.3, one folder each |
-| `v2/` | The 46 Screensavers 2.0, for Mac: Swift and Metal |
-| `v2/win/` | A C# and OpenGL 4.1 engine that runs three of the 46 so far: Fold City V2, Event Horizon V2 and Island Resort |
+| `v2/` | The 54 Screensavers 2.0, for Mac: Swift and Metal |
+| `v2/win/` | A C# and OpenGL 4.1 engine that runs three of the 54 so far: Fold City V2, Event Horizon V2 and Island Resort |
 
 The Mac versions of the original 22 are not included.
 
