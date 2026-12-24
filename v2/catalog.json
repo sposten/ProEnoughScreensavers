@@ -1,0 +1,416 @@
+[
+ {
+  "id": "foldcity4",
+  "group": "Screensavers 2.0",
+  "name": "Fold City V4",
+  "when": "The bending city",
+  "bundle": "FoldCity4",
+  "shot": 256,
+  "description": "The folding city goes further: a box of city that turns like a combination lock, streets that flood into canals, a snowy evening, a balloon parade, and a last pull back to the desk it all stands on."
+ },
+ {
+  "id": "eventhorizon4",
+  "group": "Screensavers 2.0",
+  "name": "Event Horizon V4",
+  "when": "The black hole",
+  "bundle": "EventHorizon4",
+  "shot": 276,
+  "description": "The long way to the black hole: past a star that explodes and leaves a pulsar, up through a ringed giant's thunderstorms, along a world built as a hoop round its sun, to two black holes falling into one."
+ },
+ {
+  "id": "criticalhit",
+  "group": "Screensavers 2.0",
+  "name": "Critical Hit",
+  "when": "Tabletop fantasy",
+  "bundle": "CriticalHit",
+  "shot": 96,
+  "description": "Game night, after everyone has gone home. A twenty-sided die rolls by itself and the painted miniatures play on without you."
+ },
+ {
+  "id": "kaijunight",
+  "group": "Screensavers 2.0",
+  "name": "Kaiju Night",
+  "when": "Giant monsters",
+  "bundle": "KaijuNight",
+  "shot": 64,
+  "description": "Something the size of a bank comes ashore in the neon rain, and the city sends its giant robot. It is about a doughnut."
+ },
+ {
+  "id": "herocity",
+  "group": "Screensavers 2.0",
+  "name": "Hero City",
+  "when": "Comic book",
+  "bundle": "HeroCity",
+  "shot": 92,
+  "description": "One issue of a comic book that never was, printed in ink and halftone dots: a robot bank job, three heroes and a very large villain."
+ },
+ {
+  "id": "dungeonnight",
+  "group": "Screensavers 2.0",
+  "name": "Dungeon Night",
+  "when": "Dungeon game show",
+  "bundle": "DungeonNight",
+  "shot": 105,
+  "description": "The galaxy's favorite game show: a contestant in a bathrobe, a small royal fox, a dungeon full of traps, and a boss with long ears."
+ },
+ {
+  "id": "twosuns",
+  "group": "Screensavers 2.0",
+  "name": "Two Suns",
+  "when": "Space western",
+  "bundle": "TwoSuns",
+  "shot": 90,
+  "description": "A courier and her barrel-shaped robot cross the dune sea, stop at a very bad saloon, and get mixed up in a duel at double sunset."
+ },
+ {
+  "id": "arcadeafterdark",
+  "group": "Screensavers 2.0",
+  "name": "Arcade After Dark",
+  "when": "Retro arcade",
+  "bundle": "ArcadeAfterDark",
+  "shot": 136,
+  "description": "The arcade closes and the machines play themselves. Fall into four games, then join everybody at the after-party."
+ },
+ {
+  "id": "awayteam",
+  "group": "Screensavers 2.0",
+  "name": "Away Team",
+  "when": "Starship adventure",
+  "bundle": "AwayTeam",
+  "shot": 56,
+  "description": "A starship finds a planet that is not on the map. The crew meets something enormous that only wants to play, and brings back one small souvenir."
+ },
+ {
+  "id": "wizardisout",
+  "group": "Screensavers 2.0",
+  "name": "The Wizard Is Out",
+  "when": "Wizard's tower",
+  "bundle": "WizardIsOut",
+  "shot": 104,
+  "description": "The wizard flies off on an errand and the apprentice opens the big book. Brooms multiply, books take flight, a frog keeps growing, and the wizard is on the way home."
+ },
+ {
+  "id": "timetub",
+  "group": "Screensavers 2.0",
+  "name": "Time Tub",
+  "when": "Time travel",
+  "bundle": "TimeTub",
+  "shot": 122,
+  "description": "Two inventors, one brass bathtub, one lever. It was meant to go to last Tuesday. It visits the dinosaurs, the pyramids, a pirate battle and a future with a favorite bathtub."
+ },
+ {
+  "id": "harvestgathering2",
+  "group": "Screensavers 2.0",
+  "name": "Harvest Gathering V2",
+  "when": "Thanksgiving",
+  "bundle": "HarvestGathering2",
+  "shot": 100,
+  "description": "The turkeys see the calendar and make a run for it, through the pumpkin patch and the corn maze, to a table that is set for them."
+ },
+ {
+  "id": "jollychristmas2",
+  "group": "Screensavers 2.0",
+  "name": "Jolly Christmas V2",
+  "when": "Christmas",
+  "bundle": "JollyChristmas2",
+  "shot": 12,
+  "description": "Carolers in the square, a sleigh across the moon, a trip down the chimney, and toys that wake up when nobody is looking."
+ },
+ {
+  "id": "brasssteam2",
+  "group": "Screensavers 2.0",
+  "name": "Brass & Steam V2",
+  "when": "Steampunk",
+  "bundle": "BrassSteam2",
+  "shot": 70,
+  "description": "Airships dock at sunset, engineers climb through a giant clock, a professor wakes the storm and sky pirates attack."
+ },
+ {
+  "id": "dragonrealm2",
+  "group": "Screensavers 2.0",
+  "name": "Dragon Realm V2",
+  "when": "Fantasy",
+  "bundle": "DragonRealm2",
+  "shot": 62,
+  "description": "Three dragons fall on a castle, a wizard raises the shield, you steal into the hoard, and peace is made from a saddle."
+ },
+ {
+  "id": "sakurazen2",
+  "group": "Screensavers 2.0",
+  "name": "Sakura Zen V2",
+  "when": "Spring",
+  "bundle": "SakuraZen2",
+  "shot": 30,
+  "description": "One spring day in a garden: koi, a red bridge, tea under the blossoms, paper cranes that take wing, and lanterns at night."
+ },
+ {
+  "id": "fireflysummernight2",
+  "group": "Screensavers 2.0",
+  "name": "Firefly Summer Night V2",
+  "when": "Summer",
+  "bundle": "FireflySummerNight2",
+  "shot": 118,
+  "description": "Kids chase fireflies at dusk, the pond holds a concert, and a campfire story is drawn across the sky."
+ },
+ {
+  "id": "laissezlesbonstemps2",
+  "group": "Screensavers 2.0",
+  "name": "Laissez Les Bons Temps V2",
+  "when": "Mardi Gras",
+  "bundle": "LaissezLesBonsTemps2",
+  "shot": 60,
+  "description": "Fat Tuesday on a street of iron balconies: the band, the floats, flying beads, the second line and fireworks."
+ },
+ {
+  "id": "yearofthegoat2",
+  "group": "Screensavers 2.0",
+  "name": "Year of the Goat V2",
+  "when": "Lunar New Year",
+  "bundle": "YearOfTheGoat2",
+  "shot": 106,
+  "description": "Lanterns, a dragon dance down the temple street, goats on the thousand steps, and a real dragon who comes to see."
+ },
+ {
+  "id": "winterwonderland2",
+  "group": "Screensavers 2.0",
+  "name": "Winter Wonderland V2",
+  "when": "Winter",
+  "bundle": "WinterWonderland2",
+  "shot": 96,
+  "description": "Skaters, a sled race and a snowball war in a tiny village. At midnight the snowmen dance, and you find out where the village is."
+ },
+ {
+  "id": "festivaloflights2",
+  "group": "Screensavers 2.0",
+  "name": "Festival of Lights V2",
+  "when": "Hanukkah",
+  "bundle": "FestivalOfLights2",
+  "shot": 48,
+  "description": "Eight windows, eight nights: a flame walks through an old stone city, dreidels battle over gelt, and the lights join the stars."
+ },
+ {
+  "id": "nochedeofrenda2",
+  "group": "Screensavers 2.0",
+  "name": "Noche de Ofrenda V2",
+  "when": "Day of the Dead",
+  "bundle": "NocheDeOfrenda2",
+  "shot": 118,
+  "description": "Candles and marigolds, a skeleton mariachi, a river of monarchs, and the ones we miss walking home across a bridge of petals."
+ },
+ {
+  "id": "midnightcountdown2",
+  "group": "Screensavers 2.0",
+  "name": "Midnight Countdown V2",
+  "when": "New Year's Eve",
+  "bundle": "MidnightCountdown2",
+  "shot": 101,
+  "description": "The last minutes of the year in a city square: taxis, party hats, a rooftop party, ten seconds of counting, and the sky."
+ },
+ {
+  "id": "auroranights2",
+  "group": "Screensavers 2.0",
+  "name": "Aurora Nights V2",
+  "when": "The Arctic",
+  "bundle": "AuroraNights2",
+  "shot": 40,
+  "description": "A caribou migration, wolves on the ridge, a polar bear teaching two cubs to cross the ice, and orcas in green light."
+ },
+ {
+  "id": "dinostomp2",
+  "group": "Screensavers 2.0",
+  "name": "Dino Stomp V2",
+  "when": "Dinosaurs",
+  "bundle": "DinoStomp2",
+  "shot": 96,
+  "description": "One day in the valley: morning herds, a hatching nest, the T. rex on the hunt, a stampede and the volcano's answer."
+ },
+ {
+  "id": "cosmicvoyage2",
+  "group": "Screensavers 2.0",
+  "name": "Cosmic Voyage V2",
+  "when": "Retro space",
+  "bundle": "CosmicVoyage2",
+  "shot": 66,
+  "description": "A silver rocket loses three saucers in an asteroid field, meets star whales, dances with moon robots and comes home by wormhole."
+ },
+ {
+  "id": "hoppyeaster2",
+  "group": "Screensavers 2.0",
+  "name": "Hoppy Easter V2",
+  "when": "Easter",
+  "bundle": "HoppyEaster2",
+  "shot": 30,
+  "description": "Bunnies paint the biggest egg in the world, chicks hatch, and the egg-roll race goes off the rails."
+ },
+ {
+  "id": "shamrockshine2",
+  "group": "Screensavers 2.0",
+  "name": "Shamrock Shine V2",
+  "when": "St. Patrick's Day",
+  "bundle": "ShamrockShine2",
+  "shot": 58,
+  "description": "A rainbow lands in a green cove and three children chase a small fellow with a bag of gold: up the rainbow and through the pub."
+ },
+ {
+  "id": "foldcity3",
+  "group": "Screensavers 2.0",
+  "name": "Fold City V3",
+  "when": "The bending city",
+  "bundle": "FoldCity3",
+  "shot": 236,
+  "description": "A whole city at street level: crowds with umbrellas, traffic that stops at the lights, billboards you can read. Then it folds into a box, an accordion, a tube and a tiny planet."
+ },
+ {
+  "id": "eventhorizon3",
+  "group": "Screensavers 2.0",
+  "name": "Event Horizon V3",
+  "when": "The black hole",
+  "bundle": "EventHorizon3",
+  "shot": 10,
+  "description": "Dive from a working space station through a telescope into the deep field, a spiral galaxy, a star nursery and the rings of a giant, then back to the black hole and in."
+ },
+ {
+  "id": "foldcity2",
+  "group": "Screensavers 2.0",
+  "name": "Fold City V2",
+  "when": "The bending city",
+  "bundle": "FoldCity2",
+  "shot": 92,
+  "description": "A rainy city hinges up block by block, folds over your head, rolls into a tube and corkscrews into morning."
+ },
+ {
+  "id": "eventhorizon2",
+  "group": "Screensavers 2.0",
+  "name": "Event Horizon V2",
+  "when": "The black hole",
+  "bundle": "EventHorizon2",
+  "shot": 58,
+  "description": "A ring ship leaves an ocean planet, a star is torn apart, and you skim the glowing disk, fall in and come out through a wormhole."
+ },
+ {
+  "id": "trenchrun",
+  "group": "Screensavers 2.0",
+  "name": "Trench Run",
+  "when": "Space battle",
+  "bundle": "TrenchRun",
+  "shot": 30,
+  "description": "Dive on a giant battle station, race its trench with fighters all around you, take the shot and get out before it goes."
+ },
+ {
+  "id": "redwood",
+  "group": "Screensavers 2.0",
+  "name": "Redwood Cathedral",
+  "when": "The old forest",
+  "bundle": "Redwood",
+  "shot": 12,
+  "description": "A slow flight between giant redwoods: gold morning light, silver mist, sunrise above the canopy and fireflies at dusk."
+ },
+ {
+  "id": "islandresort",
+  "group": "Screensavers 2.0",
+  "name": "Island Resort",
+  "when": "Vacation",
+  "bundle": "IslandResort",
+  "shot": 12,
+  "description": "A turquoise lagoon from morning to sunset, then a lantern-lit night with fireworks over the water."
+ },
+ {
+  "id": "northpole",
+  "group": "Screensavers 2.0",
+  "name": "North Pole",
+  "when": "Christmas",
+  "bundle": "NorthPole",
+  "shot": 24,
+  "description": "A snowy village, skaters on the frozen lake, a giant tree, a train and a sleigh flying under the aurora."
+ },
+ {
+  "id": "popupbook",
+  "group": "Screensavers 2.0",
+  "name": "Pop-Up Book",
+  "when": "Story time",
+  "bundle": "PopUpBook",
+  "shot": 6.8,
+  "description": "Pages turn and paper worlds stand up: a castle and its dragon, the sea, a rocket, the night forest and a carnival."
+ },
+ {
+  "id": "starspangled2",
+  "group": "Screensavers 2.0",
+  "name": "Star Spangled V2",
+  "when": "Fourth of July",
+  "bundle": "StarSpangled2",
+  "shot": 60,
+  "description": "Tall ships and an eagle at sunset, the Statue of Liberty by torchlight, and a big fireworks show over the harbor."
+ },
+ {
+  "id": "spookyjamboree2",
+  "group": "Screensavers 2.0",
+  "name": "Spooky Jamboree V2",
+  "when": "Halloween",
+  "bundle": "SpookyJamboree2",
+  "shot": 58,
+  "description": "Through the gate and the graveyard to a skeleton band around a bonfire, then past the ghosts to the mansion on the hill."
+ },
+ {
+  "id": "loveburst2",
+  "group": "Screensavers 2.0",
+  "name": "Love Burst V2",
+  "when": "Valentine's Day",
+  "bundle": "LoveBurst2",
+  "shot": 58,
+  "description": "Rose arches over a mirror lake, a ruby heart that bursts and comes back together, floating lanterns and a diamond ring."
+ },
+ {
+  "id": "neonhorizon2",
+  "group": "Screensavers 2.0",
+  "name": "Neon Horizon V2",
+  "when": "80s synthwave",
+  "bundle": "NeonHorizon2",
+  "shot": 60,
+  "description": "A night drive from a sunset coast into a rainy neon city, through laser gates and out past glowing pyramids."
+ },
+ {
+  "id": "abyssalglow2",
+  "group": "Screensavers 2.0",
+  "name": "Abyssal Glow V2",
+  "when": "The deep sea",
+  "bundle": "AbyssalGlow2",
+  "shot": 55,
+  "description": "From a sunny reef down past whales and glowing jellyfish to an anglerfish and the deep-sea vents, then back up to the light."
+ },
+ {
+  "id": "leviathan",
+  "group": "Screensavers 2.0",
+  "name": "Leviathan",
+  "when": "Creatures of light",
+  "bundle": "Leviathan",
+  "shot": 15,
+  "description": "A whale, a phoenix, a manta and a dragon made of 1.5 million points of light, each dissolving into the next above a glowing sea."
+ },
+ {
+  "id": "inkember",
+  "group": "Screensavers 2.0",
+  "name": "Ink & Ember",
+  "when": "Liquid fire",
+  "bundle": "InkEmber",
+  "shot": 28,
+  "description": "Glowing ink that really flows: comets, a flower, explosions, rivers and a great wheel, all simulated as it plays."
+ },
+ {
+  "id": "foldcity",
+  "group": "Screensavers 2.0",
+  "name": "Fold City",
+  "when": "The first version",
+  "bundle": "FoldCity",
+  "shot": 38,
+  "description": "The original folding city: a street that becomes a ceiling, a valley, a tube and a canyon."
+ },
+ {
+  "id": "eventhorizon",
+  "group": "Screensavers 2.0",
+  "name": "Event Horizon",
+  "when": "The first version",
+  "bundle": "EventHorizon",
+  "shot": 28,
+  "description": "The original black hole: starlight bends around it, a star is torn apart and jets light up the dark."
+ }
+]

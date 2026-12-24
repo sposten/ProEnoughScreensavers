@@ -1,0 +1,7 @@
+KIT_SCENE
+static float3 skyc(float3 d, constant Frame& F, constant StageU& S) {
+  float st = h31(floor(d * 240)); float3 stars = float3(1., .96, .92) * smoothstep(.9968, 1., st) * 1.8;
+  if (F.p0.x > .5) { float h = max(d.y, 0.); float3 c = mix(float3(.10, .30, .36), float3(.020, .022, .085), 1 - exp(-h * 4.5)); float n = fbm(float3(d.x * 2, d.y * 4 + F.t * .01, d.z * 2), 5); c += float3(.22, .05, .30) * smoothstep(.45, .8, n) * smoothstep(.05, .4, h); c += stars * smoothstep(.05, .4, h);
+    float3 m = normalize(float3(-.35, .42, -.84)); float a = acos(clamp(dot(d, m), -1., 1.)); float3 q = d - m; float sh = fbm(d * 22, 4); c = mix(c, float3(1.5, 1.15, .85) * (.5 + .7 * sh) * smoothstep(-.10, .10, dot(q, float3(.6, .5, .1)) + .02), smoothstep(.150, .146, a)); float3 m2 = normalize(float3(.42, .30, -.86)); float b = acos(clamp(dot(d, m2), -1., 1.)); c = mix(c, float3(.6, 1.1, 1.3) * (.6 + .5 * fbm(d * 40, 3)), smoothstep(.052, .049, b)); return c; }
+  float k = pow(sat(fbm(d * 2.0 + 7, 6) * 1.6 - .55), 2.0); float3 c = float3(.003, .004, .010) + mix(float3(.02, .10, .22), float3(.24, .04, .16), fbm(d * 2.7, 4)) * k; float w = F.p0.y; if (w > 0) { float a = atan2(d.y, d.x), r = acos(clamp(-d.z, -1., 1.)); float v = h21(float2(floor(a * 60), 3)); float l = smoothstep(.75, 1., v) * smoothstep(.0, .5, fract(v * 13 + log(max(r, .01)) * .35 - F.t * 1.6)); c = mix(c + stars, float3(.5, .8, 1.6) * l * smoothstep(.02, .5, r) * 1.6 + float3(.10, .2, .5) * exp(-r * 3), w); return c; } return c + stars;
+}

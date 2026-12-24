@@ -1,0 +1,6 @@
+build/
+dist/
+__pycache__/
+v2/win/gen/
+.DS_Store
+*.log
