@@ -1,5 +1,77 @@
 [
  {
+  "id": "leviathan2",
+  "group": "Screensavers 2.0",
+  "name": "Leviathan V2",
+  "when": "Sea monsters",
+  "bundle": "Leviathan2",
+  "shot": 104,
+  "description": "A galleon under the moon. Whales breach beside her, glowing mantas pass below, a bird of fire crosses the sky, and in the storm something with a great many coils comes up to look."
+ },
+ {
+  "id": "trenchrun2",
+  "group": "Screensavers 2.0",
+  "name": "Trench Run V2",
+  "when": "Space battle",
+  "bundle": "TrenchRun2",
+  "shot": 44,
+  "description": "Strike fighters dive on a machine the size of a moon, thread the bridges of its trench under fire, put two torpedoes down the shaft and race the explosion out."
+ },
+ {
+  "id": "gnomegarden",
+  "group": "Screensavers 2.0",
+  "name": "Gnome Garden",
+  "when": "Garden gnomes",
+  "bundle": "GnomeGarden",
+  "shot": 33,
+  "description": "A day in the garden at gnome height: wheelbarrows and watering cans, a snail race, a mushroom village, and a dance by firefly light."
+ },
+ {
+  "id": "underwatercity",
+  "group": "Screensavers 2.0",
+  "name": "City Below",
+  "when": "Undersea future",
+  "bundle": "UnderwaterCity",
+  "shot": 14,
+  "description": "Glass domes, light-filled towers and tube trains on the sea floor, with whales overhead, reefs between the buildings and a submarine liner coming in to dock."
+ },
+ {
+  "id": "xenostation",
+  "group": "Screensavers 2.0",
+  "name": "Hive Station",
+  "when": "Space horror",
+  "bundle": "XenoStation",
+  "shot": 78,
+  "description": "A rescue team boards a silent station and finds out who has moved in. Dark corridors, a hall full of teeth, a nest, a queen and a very fast walk back to the ship."
+ },
+ {
+  "id": "dirtbike",
+  "group": "Screensavers 2.0",
+  "name": "Dirt Bike Derby",
+  "when": "Motocross",
+  "bundle": "DirtBike",
+  "shot": 59,
+  "description": "One motocross race from the gate to the flag, bright afternoon into floodlit dusk: ruts and berms, big jumps, dust in the low sun and a finish under the lights."
+ },
+ {
+  "id": "monstertrucks",
+  "group": "Screensavers 2.0",
+  "name": "Monster Truck Rally",
+  "when": "Monster trucks",
+  "bundle": "MonsterTrucks",
+  "shot": 122,
+  "description": "A stadium full of noise: four giant trucks crush cars, leap buses, stand on their back wheels, spin, and one of them goes all the way over."
+ },
+ {
+  "id": "sandstorm",
+  "group": "Screensavers 2.0",
+  "name": "Storm Road",
+  "when": "Desert chase",
+  "bundle": "Sandstorm",
+  "shot": 74,
+  "description": "A war rig and its pursuers run for the horizon across the cracked flats, with a wall of sand the height of a mountain, lightning and all, coming straight at them."
+ },
+ {
   "id": "bigseven",
   "group": "Screensavers 2.0",
   "name": "Big Seven",

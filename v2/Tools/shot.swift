@@ -28,7 +28,7 @@ import Metal
         var px = [UInt8](repeating: 0, count: w * h * 4)
         sdr.getBytes(&px, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
         let ctx = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
-        try NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!.write(to: out.appendingPathComponent(String(format: "t%04.0f.png", Double(ts)! * 10)))
+        try NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!.write(to: out.appendingPathComponent(String(format: "t%07.0f.png", Double(ts)! * 1000)))
         var hp = [Float16](repeating: 0, count: w * h * 4)
         hdr.getBytes(&hp, bytesPerRow: w * 8, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
         var peak: Float16 = 0, nan = 0

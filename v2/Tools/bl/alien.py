@@ -1,0 +1,58 @@
+# Station vermin: a four-legged climber with two scythe arms, a split crest and a bladed tail. blender -b -P Tools/bl/alien.py -- stalker queen egg resinA resinB resinC
+import sys, os; sys.path.insert(0, os.path.dirname(__file__))
+from kit5 import *
+def lerp(a, b, t): return V(a) + (V(b) - V(a)) * t
+def beast(name, crest=1., bulk=1., h=.0085, crown=False):
+    J = [('root', None, (0, .95, .22)), ('sp1', 'root', (0, .99, -.10)), ('chest', 'sp1', (0, 1.03, -.40)), ('neck', 'chest', (0, 1.13, -.68)), ('head', 'neck', (0, 1.27, -.86)), ('jaw', 'head', (0, 1.17, -.93))]
+    tz = [.42, .64, .88, 1.14, 1.42, 1.72, 2.04, 2.36]; ty = [.95, .94, .92, .91, .91, .92, .94, .97]; J += [('t%d' % i, 't%d' % (i - 1) if i else 'root', (0, ty[i], tz[i])) for i in range(8)]; L = {}
+    for s, n in ((-1, 'L'), (1, 'R')):
+        L['f' + n] = [V(s * .17, .98, -.42), V(s * .56, 1.20, -.56), V(s * .70, .075, -.74)]; L['b' + n] = [V(s * .15, .93, .20), V(s * .60, 1.16, .40), V(s * .72, .075, .66)]; L['a' + n] = [V(s * .13, 1.00, -.62), V(s * .30, .80, -.80), V(s * .20, 1.06, -1.12)]
+        for k, par in (('f', 'chest'), ('b', 'root'), ('a', 'chest')): J += [(k + '1' + n, par, L[k + n][0]), (k + '2' + n, k + '1' + n, L[k + n][1]), (k + '3' + n, k + '2' + n, L[k + n][2])]
+    d = {n: V(p) for n, _, p in J}; hide = Mat((.030, .034, .042), 9, 1, .5); plate = Mat((.055, .058, .070), 9, .8, .2); pale = Mat((.20, .17, .15), 9, 1.1, .3); blade = Mat((.16, .13, .10), 23, .7); glow = Mat((1., .42, .08), 11, 1, .34); gum = Mat((.24, .06, .055), 9, .8, .6); tooth = Mat((.62, .56, .44), 23, .6)
+    S = Sculpt(h, k=.035, blend=.03); b = bulk
+    S.ball((0, .95, .26), V(.150, .125, .20) * b, hide, 'root', .06); S.cap((0, .96, .12), (0, .98, -.14), .085 * b, .092 * b, hide, 'sp1', .06); S.ball((0, 1.02, -.40), V(.165, .165, .27) * b, hide, 'chest', .07); S.ball((0, .93, -.36), V(.11, .10, .22) * b, pale, 'chest', .05)
+    for i in range(7): z = -.60 + .075 * i; [S.run([(s * .03, 1.17 - .012 * i, z), (s * .13 * b, 1.10 - .012 * i, z + .02), (s * .165 * b, .99 - .008 * i, z + .035), (s * .09 * b, .89, z + .03)], [.016, .017, .015, .009], plate, 'chest', .012) for s in (-1, 1)]
+    for i in range(4): z = -.06 + .07 * i; [S.run([(s * .02, 1.075, z), (s * .085 * b, 1.02, z + .015), (s * .095 * b, .93, z + .02)], [.013, .013, .007], plate, 'sp1' if i < 3 else 'root', .012) for s in (-1, 1)]
+    for i in range(13):                                                      # spines down the back
+        t = i / 12; z = -.66 + 1.10 * t; y = 1.175 - .10 * t; S.cap((0, y - .02, z), (0, y + .10 * math.sin(math.pi * (t * .8 + .1)) * b, z + .075), .020, .004, plate, 'chest' if z < -.22 else 'sp1' if z < .1 else 'root', .012)
+    S.run([d['chest'] + V(0, .06, -.16), d['neck'], d['head'] + V(0, .0, .04)], [.105 * b, .080, .072], hide, ['chest', 'neck'], .05); [S.run([d['chest'] + V(s * .07, .09, -.18), d['neck'] + V(s * .055, .01, .0), d['head'] + V(s * .05, -.02, .02)], [.022, .020, .018], pale, 'neck', .012) for s in (-1, 1)]
+    H = d['head']; S.ball(H + V(0, .015, -.10), (.082, .070, .155), plate, 'head', .03); S.ball(H + V(0, -.005, -.24), (.055, .042, .085), plate, 'head', .03)
+    for s in (-1, 1):
+        c = crest; S.run([H + V(s * .040, .055, -.10), H + V(s * .070, .115 * c, .06), H + V(s * .115 * c, .165 * c, .26 * c), H + V(s * .175 * c, .175 * c, .46 * c), H + V(s * .225 * c, .150 * c, .62 * c)], [.050, .060, .052, .034, .007], plate, 'head', .03); S.run([H + V(s * .030, .100, -.04), H + V(s * .062, .165 * c, .08), H + V(s * .105 * c, .212 * c, .27 * c), H + V(s * .165 * c, .205 * c, .45 * c)], [.012, .015, .012, .004], pale, 'head', .010)
+        S.run([H + V(s * .062, .020, -.215), H + V(s * .080, .035, -.13), H + V(s * .092, .058, -.02)], [.0085, .0125, .006], glow, 'head', .004); S.run([H + V(s * .072, .050, -.21), H + V(s * .090, .068, -.12), H + V(s * .096, .088, 0)], [.012, .016, .010], plate, 'head', .01)
+        S.run([H + V(s * .070, -.02, -.02), H + V(s * .085, -.075, -.10), H + V(s * .045, -.095, -.27), H + V(s * .018, -.075, -.335)], [.024, .021, .017, .006], plate, 'jaw', .012)
+        for i in range(6): p = lerp(H + V(s * .045, -.030, -.17), H + V(s * .016, -.035, -.315), i / 5); L0 = .055 - .003 * abs(i - 4) * 3; S.cap(p, p + V(s * .004, -L0, -.006), .0065, .001, tooth, 'head', .003); p = lerp(H + V(s * .055, -.080, -.19), H + V(s * .020, -.072, -.325), i / 5); S.cap(p, p + V(0, .034, -.004), .0055, .001, tooth, 'jaw', .003)
+        if crown: [S.run([H + V(s * (.05 + .05 * i), .10 + .05 * i, .0 + .10 * i), H + V(s * (.16 + .16 * i), .30 + .10 * i, .16 + .16 * i), H + V(s * (.22 + .28 * i), .52 + .07 * i, .36 + .20 * i)], [.030, .024, .004], plate, 'head', .03) for i in range(3)]
+    S.ball(H + V(0, -.045, -.10), (.045, .022, .12), gum, 'head', .01); S.cap(H + V(0, -.085, -.06), H + V(0, -.082, -.24), .030, .018, gum, 'jaw', .015)
+    T = [d['t%d' % i] for i in range(8)]; rs = [.088, .072, .058, .047, .038, .031, .025, .018]; S.run([V(0, .95, .30)] + T, [.11 * b] + rs, hide, ['root'] + ['t%d' % i for i in range(7)], .03)
+    for i in range(26): t = i / 25 * 6.9; k = int(t); p = lerp(T[k], T[k + 1], t - k); r = rs[k] + (rs[k + 1] - rs[k]) * (t - k); S.ball(p + V(0, r * .35, 0), (r * 1.18, r * .95, .014), plate, 't%d' % k, .012); S.cap(p + V(0, r * .8, 0), p + V(0, r * 1.7 + .012, .045), .010, .002, plate, 't%d' % k, .008)
+    e = T[7]; S.ball(e + V(0, .02, .16), (.012, .060, .19), blade, 't7', .008); S.ball(e + V(0, .055, .10), (.009, .055, .09), blade, 't7', .008)
+    for s, n in ((-1, 'L'), (1, 'R')):
+        for k, par in (('f', 'chest'), ('b', 'root')):
+            A, K, F = L[k + n]; n1, n2, n3 = k + '1' + n, k + '2' + n, k + '3' + n; S.ball(A, V(.085, .080, .095) * b, hide, n1, .05); S.cap(A, lerp(A, K, .55), .072 * b, .056 * b, hide, n1, .04); S.cap(lerp(A, K, .5), K, .055 * b, .036, hide, n1, .03); S.ball(lerp(A, K, .35) + V(0, .03, 0), V(.11, .045, .06) * b, plate, n1, .02, rot=rz(s * .5)); S.ball(K + V(0, .015, 0), (.050, .050, .052), plate, n2, .015); S.cap(K, K + V(s * .05, .10, .02 if k == 'b' else -.02), .022, .003, blade, n2, .012)
+            M = lerp(K, F, .42) + V(s * .045, 0, 0); S.run([K, M, lerp(K, F, .80) + V(s * .02, 0, 0), F + V(0, .02, 0)], [.040 * b, .044 * b, .021, .024], hide, n2, .02); S.run([K + V(s * .03, -.02, 0), M + V(s * .035, 0, 0), lerp(K, F, .78) + V(s * .034, 0, 0)], [.012, .017, .006], plate, n2, .01)
+            for a in (-.85, -.28, .28, .85): q = V(math.sin(a) + s * .15, 0, -math.cos(a)); S.run([F + V(0, .0, 0), F + q * .075 + V(0, .022, 0), F + q * .150 + V(0, -.030, 0), F + q * .205 + V(0, -.072, 0)], [.020, .016, .012, .003], hide if abs(a) < 9 else blade, n3, .012); S.cap(F + q * .150 + V(0, -.026, 0), F + q * .215 + V(0, -.072, 0), .0115, .002, blade, n3, .004)
+            q = V(s * .1, 0, .10); S.run([F, F + q * .8 + V(0, .01, 0), F + q * 1.3 + V(0, -.07, 0)], [.018, .013, .002], blade, n3, .01)
+        A, K, F = L['a' + n]; n1, n2, n3 = 'a1' + n, 'a2' + n, 'a3' + n; S.ball(A, .055 * b, hide, n1, .03); S.cap(A, K, .043 * b, .030, hide, n1, .02); S.cap(K, F, .032, .022, hide, n2, .02); S.ball(K, .034, plate, n2, .01); S.run([F, F + V(-s * .01, -.10, -.13), F + V(-s * .02, -.27, -.19), F + V(-s * .02, -.45, -.16)], [.024, .022, .016, .002], blade, n3, .012); S.run([F + V(0, .02, .0), F + V(-s * .012, -.10, -.155), F + V(-s * .02, -.27, -.212)], [.012, .010, .004], plate, n3, .008); [S.cap(F + V(-s * .012, -.12 - .055 * i, -.125 - .012 * i), F + V(-s * .012, -.135 - .055 * i, -.085 - .012 * i), .009, .002, blade, n3, .005) for i in range(5)]
+    def skin(P, N, near): r = 1 - np.abs(2 * fbm(P * V(26, 26, 9), 3) - .95); return .0045 * np.clip(r - .5, -.5, .5) + .0020 * (fbm(P * 70, 2) - .5)
+    S.disp.append(skin); S.tone = lambda P, N, C, who: C * (.65 + .75 * fbm(P * 11, 4))[:, None] * (1 + .5 * np.clip(-N[:, 1], 0, 1))[:, None]; bake(name, [S.mesh(name)], J, lods=(.42, .12, .03) if not crown else (.5, .14, .03))
+def egg():                                                                    # leathery pod: four lips on bones, a light inside
+    J = [('root', None, (0, 0, 0))] + [('p%d' % i, 'root', (.13 * math.cos(math.pi / 2 * i + .785), .60, .13 * math.sin(math.pi / 2 * i + .785))) for i in range(4)]; S = Sculpt(.0085, k=.04, blend=.03); sk = Mat((.17, .125, .085), 9, 1.3, .3); vein = Mat((.24, .16, .11), 9, 1.2, .4); inn = Mat((.35, .10, .06), 9, .8, .7)
+    S.ball((0, .34, 0), (.25, .36, .25), sk, 'root', .05); S.ball((0, .60, 0), (.155, .16, .155), sk, 'root', .05)
+    for i in range(4):
+        a = math.pi / 2 * i + .785; c, s = math.cos(a), math.sin(a); S.run([(c * .13, .60, s * .13), (c * .115, .72, s * .115), (c * .03, .80, s * .03)], [.062, .056, .030], sk, 'p%d' % i, .02); [S.run([(math.cos(a + q) * .27, .08, math.sin(a + q) * .27), (math.cos(a + q * 1.1) * .262, .34, math.sin(a + q * 1.1) * .262), (math.cos(a + q * .8) * .17, .60, math.sin(a + q * .8) * .17)], [.018, .014, .008], vein, 'root', .015) for q in (-.6, -.2, .25, .6)]
+        S.run([(c * .16, .10, s * .16), (c * .30, .04, s * .30), (c * .46, .0, s * .46)], [.05, .035, .012], vein, 'root', .04)
+    S.ball((0, .66, 0), (.085, .20, .085), inn, 'root', .008, op='-'); S.ball((0, .55, 0), .07, Mat((1., .40, .08), 11, 1, .25), 'root', .005); S.disp.append(lambda P, N, near: .010 * (fbm(P * 16, 4) - .5)); S.tone = lambda P, N, C, who: C * (.55 + .9 * fbm(P * 9, 4))[:, None]; bake('egg', [S.mesh('egg')], J, lods=(.4, .1, .03))
+def resin(name, seed, arch):                                                   # hive growth: ribs, webs and drips against a wall (faces +x) or over a passage
+    R = np.random.default_rng(seed); S = Sculpt(.024, k=.09); a = Mat((.050, .047, .050), 9, 1.1, .5); b = Mat((.085, .068, .055), 9, 1.2, .4)
+    if arch:
+        for k in range(5):
+            z = -.9 + .45 * k + R.uniform(-.08, .08); pts = [(-2.15 * math.cos(t) * (1 + .05 * R.uniform(-1, 1)), 3.25 * math.sin(t) ** .7 if t > 0 else 0, z + .25 * math.sin(t * 3 + k)) for t in np.linspace(0, math.pi, 11)]; S.run(pts, list(.10 + .10 * R.random(11)), a, None, .10)
+            for i in range(1, 10): p = V(pts[i]); L = R.uniform(.15, .75); S.cap(p, p + V(0, -L, 0), .05, .006, b, None, .08)
+        for k in range(26): t = R.uniform(.1, 3.04); p = V(-2.1 * math.cos(t), 3.2 * math.sin(t) ** .7, R.uniform(-1, 1)); t2 = t + R.uniform(-.4, .4); q = V(-2.1 * math.cos(t2), 3.2 * max(0, math.sin(t2)) ** .7, R.uniform(-1.1, 1.1)); S.run([p, (p + q) / 2 * V(.93, .95, 1), q], [.05, .03, .05], b, None, .07)
+    else:
+        for k in range(9): z = -1.4 + .35 * k; w = [(R.uniform(.0, .25) + .25 * (i in (0, 6)), y, z + .18 * math.sin(i * .9 + k * 1.7)) for i, y in enumerate(np.linspace(0, 3.2, 7))]; S.run(w, list(.09 + .11 * R.random(7)), a, None, .12)
+        for k in range(24): y, z = R.uniform(.2, 3.1), R.uniform(-1.4, 1.4); S.run([(.10, y, z), (.24, y + R.uniform(-.3, .3), z + R.uniform(-.3, .3)), (.08, y + R.uniform(-.6, .6), z + R.uniform(-.5, .5))], [.06, .04, .06], b, None, .08)
+        for k in range(5): S.ball((.16, R.uniform(.5, 2.6), R.uniform(-1.2, 1.2)), (.16, .26, .22), b, None, .12)
+    S.disp.append(lambda P, N, near: .055 * (fbm(P * 3.2, 4) - .5) + .018 * (1 - np.abs(2 * fbm(P * V(9, 3, 9), 3) - .95) - .5)); S.tone = lambda P, N, C, who: C * (.6 + .9 * fbm(P * 4, 4))[:, None]; bake(name, [S.mesh(name)], None, lods=(.5, .15, .04))
+if __name__ == '__main__': main(dict(stalker=lambda: beast('stalker'), queen=lambda: beast('queen', 1.45, 1.12, .0080, True), egg=egg, resinA=lambda: resin('resinA', 1, 0), resinB=lambda: resin('resinB', 5, 0), resinC=lambda: resin('resinC', 9, 1)))

@@ -1,0 +1,86 @@
+# Trench Run V2: ships and the machine they fly into. blender -b -P Tools/bl/void.py -- hawk scythe ...
+import sys, os; sys.path.insert(0, os.path.dirname(__file__))
+from kit5 import *
+import random
+W_, G_, D_, K_ = lambda: Mat((.52, .53, .54), 22, .9), lambda: Mat((.25, .27, .30), 22, 1), lambda: Mat((.085, .09, .10), 22, 1), lambda: Mat((.03, .032, .036), 2, 1.3)
+BL, OR, WM, CO = lambda e=.7: Mat((.35, .65, 1.), 11, 1, e), lambda e=.7: Mat((1., .42, .10), 11, 1, e), lambda e=.35: Mat((1., .76, .45), 11, 1, e), lambda: Mat((.45, .20, .09), 2, 1)
+def ring(z, w, h, y=0., e=.7, n=24): return [V(w * math.copysign(abs(math.cos(a)) ** e, math.cos(a)), y + h * math.copysign(abs(math.sin(a)) ** e, math.sin(a)), z) for a in np.linspace(0, 6.283, n + 1)[:-1]]
+def hawk():                                                                     # strike fighter, 14 m, nose -z
+    p = Part(); H, G, D, K, B = Mat((.60, .61, .62), 131, 1), Mat((.25, .27, .30), 131, 1), Mat((.085, .09, .10), 131, 1), K_(), Mat((.06, .20, .66), 131, .8)
+    p.loft([ring(-7.6, .10, .08, -.12), ring(-6.6, .34, .24, -.10), ring(-4.6, .62, .46), ring(-2.4, .82, .66, .06), ring(.4, .95, .74, .10), ring(3.0, .85, .62, .10), ring(4.6, .55, .42, .10)], H, sub=1); p.loft([ring(-3.6, .16, .10, .50), ring(-2.8, .44, .40, .62), ring(-1.6, .52, .56, .68), ring(-.3, .42, .44, .66), ring(.7, .16, .16, .62)], Mat((.03, .05, .07), 10), sub=1); [p.tube([(s * .46, .56, -2.9), (s * .54, .72, -1.6), (s * .40, .74, -.2)], .035, G, n=6) for s in (-1, 1)]; p.box((0, .82, 1.9), (.5, .30, 2.4), G, .06)
+    for s in (-1, 1):
+        q = p.at((s * 1.75, -.05, 2.2)); q.lathe([(.40, -2.9), (.66, -2.7), (.80, -1.6), (.84, .4), (.74, 1.9), (.60, 2.6), (.54, 2.6), (.50, 1.7), (.05, 1.5)], H, 32, axis='z', smooth=35); q.lathe([(.05, -2.2), (.42, -2.2), (.52, -2.86)], K, 32, axis='z'); [q.lathe([(.845, z - .10), (.90, z - .07), (.90, z + .07), (.845, z + .10)], G, 32, axis='z') for z in (-1.4, -.2, 1.0)]; q.lathe([(.04, 1.75), (.48, 1.75), (.48, 1.70), (.04, 1.70)], BL(1.), 28, axis='z'); [q.at((0, 0, 0), rz(k * .785)).box((0, .66, 2.2), (.10, .10, .9), K, .02) for k in range(8)]
+        p.box((s * 1.0, 0, 1.6), (1.0, .34, 2.6), G, .08); p.loft([[V(s * 2.4, .10, .2), V(s * 2.4, .10, 3.6), V(s * 2.4, -.10, 3.6), V(s * 2.4, -.10, .2)], [V(s * 4.3, -.14, -.9), V(s * 4.3, -.14, 1.6), V(s * 4.3, -.28, 1.6), V(s * 4.3, -.28, -.9)], [V(s * 6.2, -.50, -2.3), V(s * 6.2, -.50, -.8), V(s * 6.2, -.58, -.8), V(s * 6.2, -.58, -2.3)]], H, sub=0, bevel=.03); p.box((s * 3.7, .035, .55), (.7, .05, 1.9), B, .015); p.box((s * 5.0, -.24, -.65), (.5, .05, 1.3), B, .015)
+        p.cyl((s * 6.2, -.54, -1.0), (s * 6.2, -.54, -4.6), .12, K, n=14); p.cyl((s * 6.2, -.54, -4.6), (s * 6.2, -.54, -5.1), .17, G, n=14); p.cyl((s * 6.2, -.54, -.4), (s * 6.2, -.54, -2.4), .22, G, n=16); p.plate([(.6, 2.6), (.6, 4.9), (2.4, 5.7), (2.4, 4.7)], .10, H, 'x', s * 1.75, .025); p.plate([(1.5, 4.35), (1.5, 5.2), (2.1, 5.5), (2.1, 4.65)], .12, B, 'x', s * 1.75, .01); [p.cyl((s * (2.9 + .55 * i), -.35, -.6), (s * (2.9 + .55 * i), -.35, 1.2), .13, D, n=12) for i in range(2)]
+        for i in range(7): z = -3.8 + .9 * i; p.box((s * .80, .02, z), (.12, .16, .5), D if i % 2 else G, .02)
+    p.tube([(.3, -.4, -4.4), (.35, -.55, -2), (.3, -.55, 1.5), (.2, -.35, 4)], .06, CO(), n=6); p.tube([(-.3, -.4, -4.4), (-.35, -.55, -2), (-.3, -.55, 1.5), (-.2, -.35, 4)], .06, K, n=6); bake('hawk', p.obs, None, lods=(1, .4, .1), ao=28)
+def scythe():                                                                   # interceptor: a dark crescent, amber engine. 10 m
+    p = Part(); D, K, G = Mat((.060, .058, .066), 131, .8), K_(), Mat((.25, .27, .30), 131, 1); p.loft([ring(-3.4, .30, .16), ring(-2.6, .80, .50), ring(-.8, 1.15, .80), ring(1.2, 1.05, .70), ring(2.6, .60, .42)], D, sub=1); p.ball((0, .22, -1.9), (.62, .42, .85), Mat((.10, .03, .01), 10)); p.lathe([(.04, 2.62), (.48, 2.62), (.48, 2.5), (.04, 2.5)], OR(1.), 24, axis='z'); p.lathe([(.50, 2.2), (.64, 2.4), (.60, 2.9), (.52, 2.9), (.50, 2.4)], K, 24, axis='z')
+    for s in (-1, 1):
+        for up in (-1, 1):
+            c = []
+            for t in np.linspace(0, 1, 9): a = t * 1.45; r = 4.6; x = s * (.9 + r * .85 * math.sin(a)); y = up * (.15 + 2.9 * (1 - math.cos(a))); z = 1.4 - 5.6 * t ** 1.6; w = 1.5 * (1 - t) ** .7 + .10; c.append([V(x, y + .10 * (1 - t) + .03, z - w), V(x, y + .10 * (1 - t) + .03, z + w), V(x, y - .10 * (1 - t) - .03, z + w), V(x, y - .10 * (1 - t) - .03, z - w)])
+            p.loft(c, D, sub=0, bevel=.02, smooth=60) if False else p.loft(c, D, sub=0); p.cyl((s * 3.2, up * .75, -.8), (s * 3.2, up * .75, -3.6), .09, K, n=10); p.box((s * 2.4, up * .52, .4), (.9, .10, .7), OR(.25) if up > 0 else G, .03)
+        p.box((s * 1.1, 0, .6), (.5, .5, 2.2), G, .08)
+    bake('scythe', p.obs, None, lods=(1, .4, .1), ao=28)
+def turret():                                                                   # twin guns; bones base, yaw, pitch
+    p = Part('root'); H, G, K = Mat((.60, .61, .62), 131, 1), Mat((.25, .27, .30), 131, 1), K_(); J = [('root', None, (0, 0, 0)), ('yaw', 'root', (0, 2.2, 0)), ('pitch', 'yaw', (0, 4.2, -.6))]; p.lathe([(4.2, 0), (4.0, 1.0), (3.2, 1.6), (3.0, 2.2), (.05, 2.2)], G, 28); [p.at((0, 0, 0), ry(k * .785)).box((0, .8, -3.9), (1.1, 1.4, .7), H, .1) for k in range(8)]
+    y = p.on('yaw'); y.lathe([(2.7, 2.2), (2.8, 2.6), (2.5, 3.0), (.05, 3.0)], K, 28); [y.loft([[V(s * 1.0, 2.6, -1.9), V(s * 2.5, 2.6, -1.7), V(s * 2.5, 2.6, 2.4), V(s * 1.0, 2.6, 2.6)], [V(s * 1.0, 5.6, -.9), V(s * 2.1, 5.3, -.8), V(s * 2.1, 5.3, 1.7), V(s * 1.0, 5.6, 1.9)]], H, sub=0, bevel=.08) for s in (-1, 1)]; y.box((0, 3.4, 1.7), (2.0, 1.6, 1.4), G, .08); [y.box((s * 2.35, 4.0, .4), (.12, .9, 1.2), OR(.3), .03) for s in (-1, 1)]
+    q = p.on('pitch'); q.cyl((-1.1, 4.2, -.6), (1.1, 4.2, -.6), .75, K, n=20); [(q.cyl((s * .5, 4.2, -.6), (s * .5, 4.2, -6.6), .24, G, r2=.19, n=16), q.cyl((s * .5, 4.2, -6.4), (s * .5, 4.2, -7.3), .30, K, n=16), q.cyl((s * .5, 4.2, -1.0), (s * .5, 4.2, -3.2), .38, H, n=16)) for s in (-1, 1)]; q.box((0, 4.2, -.9), (1.7, 1.0, 1.6), H, .1); bake('turret', p.obs, J, lods=(1, .35, .1), ao=24)
+def greeble(p, R, n, x0, x1, y0, y1, face, mats, smin=.5, smax=5., dmax=1.6):   # boxes standing off a flat face; face(u, v, depth) -> centre, (su, sv, sd) -> size
+    for _ in range(n): a, b = R.uniform(smin, smax), R.uniform(smin, smax) * .7; u, v = R.uniform(x0 + a / 2, x1 - a / 2), R.uniform(y0 + b / 2, y1 - b / 2); d = R.uniform(.15, 1) ** 2 * dmax + .1; c, s = face(u, v, a, b, d); p.box(c, s, R.choice(mats), min(.07, min(s) * .3), 1)
+def wall(name, seed):                                                           # trench side: 24 m along z, from y 0 down to -44, faces +x, surface at x 0
+    p = Part(); R = random.Random(seed); H, G, D, K = W_(), G_(), D_(), K_(); f = lambda u, v, a, b, d: ((d / 2 - .02, v, u), (d, b, a)); y = 0
+    while y > -44:
+        h = min(R.choice([4, 5.5, 7, 9, 11]), 44 + y); h = h if 44 + y - h > 3 else 44 + y; z = -12
+        while z < 12:
+            L = min(R.choice([6, 8, 12, 24]), 12 - z); L = L if 12 - z - L > 3 else 12 - z; d = R.choice([.2, .5, 1.0, 1.7, 2.6, 3.8]) * (1.2 if y < -26 else 1); c = (d / 2 - 1, y - h / 2, z + L / 2); p.box(c, (d + 2, h - .16, L - .16), R.choice([H, H, G, G, D]), .14, 2); k = R.random(); g = p.at((d, 0, 0))
+            if k < .32: [g.box((.12, y - h / 2 + dy, z + L / 2), (.3, .34, L * .82), D, .05, 1) for dy in np.arange(-h * .36, h * .37, .8)]
+            elif k < .62: greeble(g, R, int(L * h / 5), z + .3, z + L - .3, y - h + .3, y - .3, f, [H, G, D, G, K], .4, min(3.4, h * .6, L * .5), .9)
+            elif k < .78: [g.box((.06, y - h / 2 + dy, z + .9 + i * 1.3), (.16, .5, .8), WM(.45) if R.random() < .55 else K, .03, 1) for dy in ((-1.2, 0, 1.2) if h > 5 else (0,)) for i in range(int((L - 1) / 1.3))]
+            elif k < .88 and h > 5: g.lathe([(min(h, L) * .36, 0), (min(h, L) * .36, .7), (min(h, L) * .30, .8), (min(h, L) * .28, .25), (.05, .2)], G, 28, axis='x', c=(0, y - h / 2, z + L / 2)); [g.at((0, y - h / 2, z + L / 2), rx(i * .785)).box((.45, 0, 0), (.25, min(h, L) * .60, .25), D, .04, 1) for i in range(4)]
+            z += L
+        y -= h
+    for i in range(4): yy = R.uniform(-40, -5); r = R.choice([.25, .4, .7]); x = R.uniform(1.4, 3.4) + r; p.cyl((x, yy, -12), (x, yy, 12), r, R.choice([G, CO(), K]), n=14); [p.lathe([(r, zz - .3), (r + .16, zz - .25), (r + .16, zz + .25), (r, zz + .3)], D, 14, axis='z', c=(x, yy, 0)) for zz in (-9, -3, 3, 9)]; [p.box((x / 2, yy, zz), (x, r * .8, .5), D, .05, 1) for zz in (-6, 6)]
+    yy = R.uniform(-30, -14); p.box((3.95, yy, 0), (.10, .28, 23), BL(.8) if seed % 2 else OR(.8), .02); p.box((2.6, yy, 0), (2.6, .7, 24), D, .06); p.box((.6, -.6, 0), (3.4, 1.6, 23.9), H, .2); bake(name, p.obs, None, lods=(1, .30, .06), ao=16, reach=4)
+def floor(name, seed):                                                          # 24 x 24 of trench floor, top near y 0
+    p = Part(); R = random.Random(seed); H, G, D, K = W_(), G_(), D_(), K_(); f = lambda u, v, a, b, d: ((u, d / 2 - .02, v), (a, d, b)); p.box((0, -1, 0), (24, 2, 24), D, .05); x = -12
+    while x < 12:
+        L = min(R.choice([4, 6, 8]), 12 - x); L = L if 12 - x - L > 2 else 12 - x; z = -12
+        while z < 12: M = min(R.choice([6, 8, 12]), 12 - z); M = M if 12 - z - M > 2 else 12 - z; d = R.uniform(.1, 1.4); p.box((x + L / 2, d / 2, z + M / 2), (L - .2, d, M - .2), R.choice([H, G, G, D]), .1, 1); R.random() < .6 and greeble(p.at((0, d, 0)), R, 8, x + .2, x + L - .2, z + .2, z + M - .2, f, [H, G, D, K], .4, 2.4, 1.0); z += M
+        x += L
+    [p.cyl((xx, 1.7, -12), (xx, 1.7, 12), .4, R.choice([G, K, CO()]), n=12) for xx in (R.uniform(-10, -5), R.uniform(3, 10))]; p.box((R.uniform(-3, 3), 1.6, 0), (.3, .12, 20), BL(.8) if seed % 2 else OR(.8), .02); bake(name, p.obs, None, lods=(1, .3, .06), ao=16, reach=4)
+def deck(name, seed, tall):                                                     # 48 x 48 of the outer surface
+    p = Part(); R = random.Random(seed); H, G, D, K = W_(), G_(), D_(), K_(); f = lambda u, v, a, b, d: ((u, d / 2 - .02, v), (a, d, b)); p.box((0, -2, 0), (48, 4, 48), G, .05)
+    for i in range(4):
+        for j in range(4):
+            x, z = -18 + 12 * i, -18 + 12 * j; d = R.choice([.4, .9, 1.6, 2.6, 4]) ; p.box((x, d / 2, z), (11.4, d, 11.4), R.choice([H, H, G, D]), .2, 1); greeble(p.at((0, d, 0)), R, 9, x - 5.4, x + 5.4, z - 5.4, z + 5.4, f, [H, G, D, G], .8, 5, 2.4)
+            if R.random() < .4: [p.box((x - 4 + 1.6 * k, d + .06, z + R.choice([-5.2, 5.2])), (.9, .3, .3), WM(.6), .02, 1) for k in range(6)]
+    for _ in range(tall):
+        x, z = R.uniform(-16, 16), R.uniform(-16, 16); h = R.uniform(9, 26); w = R.uniform(4, 8); p.box((x, h / 2, z), (w, h, w * .8), H, .3, 2, taper=(.7, .7)); p.box((x, h * .3, z), (w * 1.25, h * .16, w), G, .2); [p.box((x, h * t, z), (w * (1.02 - .3 * t), .35, w * .8 * (1.03 - .3 * t)), WM(.5), .02, 1) for t in (.45, .55, .68, .8)]; p.cyl((x, h, z), (x, h + 9, z), .16, K, n=6); p.ball((x, h + 9, z), .35, OR(1.), n=8)
+    bake(name, p.obs, None, lods=(1, .25, .05), ao=16, reach=6)
+def gate(name, kind):                                                           # spans the trench: x -23..23, y -44..0
+    p = Part(); R = random.Random(len(name) + ord(name[-1])); H, G, D, K = W_(), G_(), D_(), K_()
+    def beam(a, b, w):
+        a, b = V(a), V(b); L = float(np.linalg.norm(b - a)); an = math.atan2(b[1] - a[1], b[0] - a[0]); q = p.at((a + b) / 2, rz(an)); q.box((0, 0, 0), (L, w, w * 1.3), H, .3, 2); f = lambda u, v, a, b, d: ((u, v, w * .65 + d / 2 - .02), (a, b, d)); greeble(q, R, int(L * .8), -L / 2, L / 2, -w * .48, w * .48, f, [H, G, D, K], .5, 3, .8); greeble(q.at((0, 0, 0), ry(math.pi)), R, int(L * .8), -L / 2, L / 2, -w * .48, w * .48, f, [H, G, D, K], .5, 3, .8); [q.box((0, s * w * .52, zz), (L * .94, .22, .3), OR(1.), .02) for s in (-1, 1) for zz in (-w * .5, w * .5)]
+    if kind == 0: beam((-24, -17, 0), (24, -17, 0), 7); beam((-24, -34, 0), (-8, -20, 0), 3); beam((24, -34, 0), (8, -20, 0), 3)
+    if kind == 1: beam((-6, -45, 0), (-6, 1, 0), 6); beam((-24, -6, 0), (-6, -6, 0), 4); beam((6, -45, 0), (6.01, -30, 0), 5) if False else beam((-6, -30, 0), (24, -38, 0), 4)
+    if kind == 2: [beam((13 * math.cos(a), -22 + 13 * math.sin(a), 0), (13 * math.cos(a + .785), -22 + 13 * math.sin(a + .785), 0), 4) for a in np.arange(0, 6.2, .785) + .39]; [beam((s * 13, -22 + t * 6, 0), (s * 24, -22 + t * 14, 0), 3) for s in (-1, 1) for t in (-1, 1)]
+    if kind == 3: beam((-24, -8, 0), (24, -30, 0), 6)
+    bake(name, p.obs, None, lods=(1, .35, .1), ao=16, reach=4)
+def core():                                                                     # the end wall: 46 wide, a shaft in the middle, faces +z
+    p = Part(); R = random.Random(5); H, G, D, K = W_(), G_(), D_(), K_(); f = lambda u, v, a, b, d: ((u, v, d / 2 - .02), (a, b, d))
+    for (x0, x1, y0, y1) in ((-24, -9, -44, 0), (9, 24, -44, 0), (-9, 9, -44, -31), (-9, 9, -13, 0)): p.box(((x0 + x1) / 2, (y0 + y1) / 2, -4), (x1 - x0, y1 - y0, 8), H, .3); greeble(p, R, int((x1 - x0) * (y1 - y0) / 6), x0, x1, y0, y1, f, [H, G, D, K, G], .8, 5, 2.2)
+    q = p.at((0, -22, 0)); q.lathe([(9.8, -8), (12.4, -4), (12.6, 1.6), (11.2, 2.8), (8.6, 2.8), (7.6, 1.6), (7.2, -8), (7.2, -160), (.05, -160)], G, 56, axis='z', smooth=30); [q.lathe([(7.25, z - .5), (6.6, z - .4), (6.6, z + .4), (7.25, z + .5)], D, 48, axis='z') for z in range(-150, 0, 8)]; [q.lathe([(7.1, z - .12), (6.95, z - .1), (6.95, z + .1), (7.1, z + .12)], OR(1.), 48, axis='z') for z in range(-146, 0, 8)]; q.lathe([(9.6, 2.85), (9.6, 3.05), (10.4, 3.05), (10.4, 2.85)], OR(1.), 56, axis='z'); [q.at((0, 0, 0), rz(k * .785)).box((10.6, 0, 1.8), (3.6, 2.0, 2.4), H, .2) for k in range(8)]; q.lathe([(.05, -158), (7.0, -158), (7.0, -158.5), (.05, -158.5)], OR(1.), 40, axis='z'); bake('core', p.obs, None, lods=(1, .35, .1), ao=16, reach=5)
+def cruiser():                                                                  # 420 m warship: twin forward hulls joined by a yoke, a tall keel fin aft. nose -z
+    p = Part(); R = random.Random(2); H, G, D = W_(), G_(), D_(); secs = lambda x, L: [ring(z, w, h, y, .45, 16) for z, w, h, y in L]
+    for s in (-1, 1):
+        q = p.at((s * 46, 0, 0)); q.loft([ring(z, w, h, 0, .5, 16) for z, w, h in ((-210, 3, 5), (-196, 9, 10), (-120, 14, 15), (20, 17, 18), (110, 15, 16), (150, 11, 12))], H, sub=0, bevel=.6); q.box((-s * 3, 0, -214), (5, 3.4, 26), D, .4)
+        for _ in range(300): z = R.uniform(-185, 130); a = R.choice([0, 0, math.pi / 2, math.pi, -math.pi / 2]); g = q.at((0, 0, z), rz(a)); d = R.uniform(.5, 3); o = 13.5 if z < 0 else 15.5; g.box((R.uniform(-7, 7), o + d / 2 - .5, 0), (R.uniform(2, 7), d, R.uniform(3, 18)), R.choice([H, G, D]), .15, 1)
+        for y in (-5, 0, 5): [q.box((s * (14.4 + .018 * (z + 100) if z < 20 else 16.4), y, z), (1.6, .9, 7), WM(.5), .1, 1) for z in range(-150, 100, 10)]
+        for y, r in ((8, 6.5), (-7, 6.5)): q.lathe([(r * .8, 140), (r, 150), (r * 1.05, 170), (r * .9, 178), (r * .8, 178), (r * .75, 158), (.1, 156)], D, 28, axis='z', c=(0, y, 0)); q.lathe([(.1, 164), (r * .77, 164), (r * .77, 163), (.1, 163)], BL(1.), 28, axis='z', c=(0, y, 0))
+        p.loft([[V(s * 30, 5, -30), V(s * 30, 5, 90), V(s * 30, -5, 90), V(s * 30, -5, -30)], [V(s * 10, 7, 10), V(s * 10, 7, 110), V(s * 10, -7, 110), V(s * 10, -7, 10)]], G, sub=0, bevel=.6); p.loft([[V(s * 60, 1.6, 40), V(s * 60, 1.6, 120), V(s * 60, -1.6, 120), V(s * 60, -1.6, 40)], [V(s * 104, -20, 120), V(s * 104, -20, 160), V(s * 104, -21, 160), V(s * 104, -21, 120)]], H, sub=0, bevel=.3)
+    p.loft([ring(z, w, h, y, .5, 16) for z, w, h, y in ((-20, 4, 4, 0), (6, 13, 11, 0), (60, 18, 15, 2), (120, 16, 14, 2), (150, 9, 9, 2))], H, sub=0, bevel=.6); p.loft([[V(-3, 14, 40), V(3, 14, 40), V(4, 14, 130), V(-4, 14, 130)], [V(-1.2, 74, 120), V(1.2, 74, 120), V(1.6, 74, 162), V(-1.6, 74, 162)]], G, sub=0, bevel=.4); p.loft([[V(-3, -12, 60), V(3, -12, 60), V(4, -12, 130), V(-4, -12, 130)], [V(-1, -52, 130), V(1, -52, 130), V(1.4, -52, 160), V(-1.4, -52, 160)]], G, sub=0, bevel=.4)
+    [p.box((sx * (3.8 - 2.6 * t), 14 + 60 * t, 60 + 62 * t + 20), (.8, 1.0, 34 - 14 * t), WM(.6), .08, 1) for sx in (-1, 1) for t in np.linspace(.1, .9, 9)]; p.lathe([(.1, 0), (9, 1), (11, 4), (9, 7), (.1, 9)], G, 32, c=(0, 15, 24)); p.lathe([(11.0, 3.6), (11.3, 3.8), (11.3, 4.4), (11.0, 4.6)], OR(1.), 32, c=(0, 15, 24))
+    p.lathe([(7, 146), (9, 156), (9.4, 172), (7.6, 182), (7, 182), (6.6, 160), (.1, 158)], D, 32, axis='z', c=(0, 2, 0)); p.lathe([(.1, 168), (6.8, 168), (6.8, 167), (.1, 167)], BL(1.), 32, axis='z', c=(0, 2, 0)); bake('cruiser', p.obs, None, lods=(1, .3, .08), ao=12, reach=16)
+main(dict(hawk=hawk, scythe=scythe, turret=turret, wallA=lambda: wall('wallA', 1), wallB=lambda: wall('wallB', 2), wallC=lambda: wall('wallC', 3), wallD=lambda: wall('wallD', 4), floorA=lambda: floor('floorA', 1), floorB=lambda: floor('floorB', 2), deckA=lambda: deck('deckA', 1, 0), deckB=lambda: deck('deckB', 2, 0), deckC=lambda: deck('deckC', 3, 3), gateA=lambda: gate('gateA', 0), gateB=lambda: gate('gateB', 1), gateC=lambda: gate('gateC', 2), gateD=lambda: gate('gateD', 3), core=core, cruiser=cruiser))

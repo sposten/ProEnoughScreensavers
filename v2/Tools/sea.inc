@@ -1,0 +1,8 @@
+  else if (in.mat == 110) { float n = fbm3(T.vol, in.o * .9, 4), g = fbm3(T.vol, in.o * 5, 3); s.alb = in.c.rgb * (.75 + .5 * n); float sc = smoothstep(.70, .74, fbm3(T.vol, in.o * float3(3, 3, .5) + 5, 3)); s.alb = mix(s.alb, float3(.45), sc * .4); s.rough = .36 + .2 * g; s.coat = .25; s.sss = .1; s.n = bend(s.n, float3(g - .5, n - .5, .5 - g), .35); }
+  else if (in.mat == 111) { s.rough = .42; s.coat = .2; s.alb = in.c.rgb; float e = smoothstep(.62, .70, fbm3(T.vol, float3(abs(in.o.x) * 1.4, in.o.z * 1.4 - F.t * .12, 1), 3)); s.em = float3(.10, .55, 1.) * e * S.w2.z * smoothstep(.0, .5, in.no.y); }
+  else if (in.mat == 112) { float n = fbm3(T.vol, in.o * .35, 4); s.alb = in.c.rgb * (.7 + .6 * n); s.rough = .30; s.coat = .7; s.sheen = .2; }
+  else if (in.mat == 114) { s.alb = in.c.rgb; s.rough = .45; s.coat = .4; s.sss = .8; float b = sat(dot(-s.n, S.sun.xyz)); s.em = in.c.rgb * S.sunCol.rgb * b * .35; }
+  else if (in.mat == 116) { s.em = in.c.rgb * 3.5; s.alb = 0; s.rough = .1; s.coat = 1; }
+  else if (in.mat == 113) { float f = fbm3(T.vol, in.o * 1.3 + float3(0, 0, -F.t * 1.6), 4), h = fbm3(T.vol, in.o * 4 + float3(0, 0, -F.t * 2.6), 3); float k = smoothstep(.30, .75, f * .7 + h * .4); s.alb = in.c.rgb * .4; s.em = in.c.rgb * (.35 + 2.6 * k * k) * S.w2.w * (.5 + in.m.w * 1.4); s.rough = .6; }
+  else if (in.mat == 117) { s.rough = .22; s.coat = .6; s.metal = .25; s.alb = in.c.rgb * (.8 + .4 * sin(in.o.y * 160) * .3); }
+  else if (in.mat == 118) { float r = pow(1 - abs(dot(s.n, v)), 1.6); s.alb = in.c.rgb * .25; s.em = in.c.rgb * (.10 + 1.0 * r) * S.w2.y; s.rough = .15; s.sss = 1; }

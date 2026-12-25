@@ -43,7 +43,7 @@ final class Gfx {
         guard let q = device.makeCommandQueue() else { throw SaverError.msg("no Metal command queue") }
         queue = q
         weak = !device.supportsFamily(.apple7)
-        let names = SceneType.usesKit ? ["common.metal", "stage.metal", "kit.metal", "scene.metal"] : SceneType.usesStage ? ["common.metal", "stage.metal", "scene.metal"] : ["common.metal", "scene.metal"]
+        let names = SceneType.usesWorld ? ["common.metal", "world.metal", "scene.metal"] : SceneType.usesKit ? ["common.metal", "stage.metal", "kit.metal", "scene.metal"] : SceneType.usesStage ? ["common.metal", "stage.metal", "scene.metal"] : ["common.metal", "scene.metal"]
         let src = (SceneType.usesKit ? "#define KIT 1\n" : "") + (try names.map { try String(contentsOf: resources.appendingPathComponent($0), encoding: .utf8) }.joined(separator: "\n"))
         lib = try device.makeLibrary(source: src, options: nil)
     }
@@ -115,6 +115,7 @@ struct Look { var exposure: Float = 1, bloom: Float = 0.12, saturation: Float = 
 protocol Scene: AnyObject {
     init(_ g: Gfx) throws
     static var usesStage: Bool { get }   // also compile stage.metal (meshes, shadows, reflections)
+    static var usesWorld: Bool { get }   // world.metal instead: rigged models, physically based light (World.swift)
     static var usesKit: Bool { get }     // ...and kit.metal (shared materials, creatures, people)
     var look: Look { get }
     var maxPixels: Int { get }        // render budget; anything above is upscaled
@@ -123,6 +124,7 @@ protocol Scene: AnyObject {
 }
 extension Scene {
     static var usesStage: Bool { false }
+    static var usesWorld: Bool { false }
     static var usesKit: Bool { false }
     func step(_ cmd: MTLCommandBuffer, t: Float, dt: Float) {}
 }

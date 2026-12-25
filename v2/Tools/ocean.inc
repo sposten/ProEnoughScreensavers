@@ -1,0 +1,3 @@
+// the sea of Engine/Cast.swift, for scene.metal. SEA: how rough
+constant float sdir[8] = { 0.0, 0.5, -0.42, 0.95, -0.8, 0.25, 1.3, -1.25 };
+static float4 seaAt(float2 q, float t, float state, thread float3& n) { float3 d = 0; float2 g = 0; float j = 0, L = 64; for (int i = 0; i < 8; i++) { float k = TAU / L, A = state * .0105 * L, c = cos(sdir[i]), s = sin(sdir[i]), p = k * (c * q.x + s * q.y) - sqrt(9.81 * k) * t + i * 1.7; d += float3(c * A * .75 * cos(p), A * sin(p), s * A * .75 * cos(p)); g += float2(c, s) * A * k * cos(p); j += .75 * A * k * sin(p); L *= .66; } n = normalize(float3(-g.x, 1 - min(j, .7), -g.y)); return float4(d, j); }

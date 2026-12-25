@@ -65,12 +65,27 @@ Moving cameras, GPU simulation and HDR light instead of props in formation. Shar
 | A Thousand Years on Mars | 166 s: rover, first base, city, ice and rain, a sea, forests, the year 1000 | Story kit |
 | The Dragon Cup | 164 s: the grid, waterfall, crystal cave, storm, sky fleet, old arches, a photo finish | Story kit |
 | Big Seven | 172 s: assembly, the pilot, wake-up, lift, wading out, the rescue, harbour at dawn | Story kit |
+| Leviathan V2 | 170 s: moonlit galleon and whales, breach, glowing mantas, firebird, storm serpent, face to face, dawn | World engine |
+| Trench Run V2 | 152 s: attack over the surface, trench dive, chase, cockpit run, the shot, outrunning the fire, the machine breaks | World engine |
+| Gnome Garden | 174 s: morning in the village, the barrow, watering, snail race, bees, parade in gold light, night dance | World engine |
+| City Below | 172 s: the descent, tube train, inside the dome with whales above, reef, the liner, the city at night, jellyfish | World engine |
+| Hive Station | 167 s: arrival, dark corridor, first contact, the hall, the hive, the run, the airlock, away | World engine |
+| Dirt Bike Derby | 182 s: the gate, first corners, big jumps, ride-along, low sun, dusk, finish under the lights | World engine |
+| Monster Truck Rally | 157 s: entrances, car crush, head to head, bus leap, doughnuts, wheelie, backflip, finale | World engine |
+| Storm Road | 166 s: the open road, the pack closes, pole riders, the wall, inside the storm, twisters, the calm after | World engine |
 
 Round 4 (26 savers: V2s of the remaining 17 themes and nine new stories) runs on the story kit: `Engine/Kit.swift` + `kit.metal` add detailed models (`Models/*.kit`, baked in Blender), people with poses, faces and hair, numbered dice, 3D text and a comic-book print mode (`Look.comic`).
 - A story saver subclasses `StoryScene`: `cycle`, camera `keys`, `build()` and `story(s, t)`. Kit models face -z; place moving ones with `facing` or `track` so they travel nose first.
 - Names in `kit.model("...")` must be literal: `build.sh` reads them to decide which models go into the bundle.
 - Anything closer than 0.75 units to the lens dissolves. Use `avoid(center, radius)` when a camera path runs past something big.
 - `Tools/rv.sh "Saver t1,t2" ...` renders several savers at once; `Tools/kitsheet.sh` draws every model; `Tools/meta.py` writes catalog and README entries.
+
+Round 5 (eight savers: Leviathan V2, Trench Run V2 and six new ones) runs on `Engine/World.swift` + `world.metal`, with `Motion.swift` (routes, footfalls planned ahead, spring suspension) and `Cast.swift` (riders, trucks, beasts, swimmers, explosions).
+- A saver subclasses `WorldScene` and lists its `acts`; each act is one closure that puts things in the world and returns the camera. Names in `w.model("...")` must be literal.
+- Models are Python scripts in `Tools/bl/`, baked headless by `Tools/bake.sh file:model,model` into `Models5/*.mdl`. All model names share one folder: check that a new name is not taken.
+- `Tools/look.sh out.png Saver t1,t2,t3 ...` builds, checks the shader and draws a contact sheet. `Tools/ms.sh` shows single models.
+- Feet: `Steps` fixes every footprint before the act starts, `Human.stride` brings the body to it. `Human.settle` moves the hips until hands and feet reach what they hold.
+- `Tools/pop.sh` also counts whole-screen flashes per second; keep it at 3 or fewer.
 
 The approved first versions are tagged `v1` in git, with the built bundles in `versions/v1/` (not in git). V1 and V2 have different bundle names, so both stay installed.
 

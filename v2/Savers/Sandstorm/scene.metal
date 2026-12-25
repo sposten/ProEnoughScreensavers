@@ -1,0 +1,25 @@
+// w0: zenith. w1: horizon, haze. w2: storm front (distance ahead of the eye along -z, height, how lit, inside 0..1). w3: dust colour, act time
+NO_DEFORM
+static float4 medium(float3 p, constant Frame& F, constant WU& S, texture3d<float> vol) {
+  float in = S.w2.w, d = 0, dk = 0; float3 c = S.w3.rgb * 1.5; if (in > 0) { float3 q = p * .034 + float3(-F.t * .75, F.t * .10, F.t * .5); float n = fbm3(vol, q, 4), m = fbm3(vol, p * .011 + float3(-F.t * .2, 0, F.t * .12), 3); d = in * (.002 + .085 * pow(smoothstep(.34, .74, n * .6 + m * .55), 2.)) * (.6 + .8 * exp(-max(p.y, 0.) * .06)); c *= mix(1.5, .55, smoothstep(.3, .6, m)); }
+  if (S.sun.w > .5) { for (int k = 0; k < 2; k++) { float2 c0 = float2(S.w1.w, S.med.w) + (k ? float2(-78, -46) : float2(0)); float h = max(p.y, 0.); float2 e = p.xz - c0 - float2(sin(h * .035 + F.t * .5 + k * 2) * (3 + h * .10), cos(h * .028 + F.t * .4 + k) * (2 + h * .06)); float r = length(e), R = 4.0 + h * .13 + 5. * exp(-h * .30); if (r > R * 1.9) continue; float a = atan2(e.y, e.x) - F.t * 2.8 + h * .07; float n = fbm3(vol, float3(cos(a) * 3.2, h * .13 - F.t * 1.1, sin(a) * 3.2), 3); float t = smoothstep(R * 1.5, R * .8, r) * smoothstep(.22, .55, n) * .95 * in; d += t; dk = max(dk, sat(t * 9)); } c = mix(c, S.w3.rgb * .34, dk); }
+  if (S.w2.x > 0) { float z = F.eye.z - S.w2.x; d += .13 * pow(fbm3(vol, p * .05 + float3(-F.t * .25, -F.t * .12, F.t * .3), 4) * 1.5, 2.) * smoothstep(z + 10, z - 60, p.z) * smoothstep(S.w2.y, S.w2.y * .5, p.y); } return float4(c, d); }
+static void wsurf(thread Surf& s, WO in, float3 v, float D, constant Frame& F, constant WU& S, Tx T) {
+  if (in.mat == 100) { float2 u = in.w.xz; float n = fbm3(T.vol, in.w * .09, 4), g = fbm3(T.vol, in.w * .9, 3), pan = in.m.w; Det d = flat2(T.det, u * float2(.96, 1) + u.yx * float2(-.28, .28) + n * 3, 4, .16), e = flat2(T.det, u, 2, .23), f = flat2(T.det, u, 0, .8); float far = exp(-D * .010), sl = smoothstep(.70, .95, s.n.y);
+    float tr = 0; { float x = abs(fract(in.w.x * .33 + .6 * sin(in.w.z * .021) + .3 * n) - .5); tr = smoothstep(.10, .03, x) * pan * .5; }
+    s.alb = in.c.rgb * (.72 + .55 * n) * (.86 + .28 * g) * mix(.82 + .22 * d.h, .55 + .6 * e.h, pan) * (1 - .25 * tr); s.rough = .92; s.sheen = .3; s.n = bend(s.n, mix(d.g * sl, e.g * .8, pan) * far + f.g * .3 * exp(-D * .05), .6); s.ao *= mix(1., .6 + .5 * e.h, pan); }
+}
+// rounded heaps with sharp creases between them, each heap carrying smaller heaps
+static float bil(float3 p, int n) { float a = .44, s = 0; for (int i = 0; i < n; i++) { float k = abs(vnoise(p) * 2 - 1); s += a * sqrt(k + .03); p = p.yzx * 2.05 + 13.1; a *= .62; } return s; }
+static float3 wall(float3 d, float3 c, constant Frame& F, constant WU& S) {
+  bool lo = S.misc.w > .5; float dust = S.w2.x; if (dust <= 0) return c; float t = F.t; float3 base = S.w3.rgb;
+  for (int k = 2; k >= 0; k--) { float L = dust * (1 + .45 * k), dz = max(-d.z, .02); float2 q = d.xy / dz * L; q.x += F.eye.x * (1 - .2 * k); q.y += F.eye.y; float edge = smoothstep(.02, .22, -d.z); if (edge <= 0) continue;
+    float H = S.w2.y * (.78 + .30 * k), sc = 1 / (S.w2.y * .30); float hy0 = q.y / H; float3 p = float3(q.x * sc, q.y * sc * 1.25 - t * .05 * (1 + .3 * k) - .35 * hy0 * hy0, t * .030 + k * 7); float w = fbm(p * .6 + 3, 3); p += (w - .5) * 1.6; p.xy += (fbm(p * 2.3 + 9, 3) - .5) * .55; int oc = lo ? 3 : 6; float n = bil(p, oc), e0 = .10, nx = bil(p + float3(e0, 0, 0), lo ? 2 : 4), ny = bil(p + float3(0, e0, 0), lo ? 2 : 4), nb = bil(p, lo ? 2 : 4);
+    float top = H * (.62 + .62 * fbm(float3(q.x * sc * .45, k * 5, t * .02), 4) + .30 * (nb - .5)); float a = smoothstep(top * 1.03, top * .80, q.y + (n - .6) * H * .22) * edge; if (a <= 0) continue;
+    float3 N = normalize(float3((nb - nx) / e0 * .42, (nb - ny) / e0 * .42 + .25, .75)); float df = sat(dot(N, normalize(float3(S.sun.x, S.sun.y * 1.2, .35)))), hy = sat(hy0), cre = smoothstep(.30, .95, n);
+    float3 sh = base * mix(.10, .30, hy) + S.skyT.rgb * base * .30, li = base * S.sunCol.rgb * .78; float3 e = mix(sh * .55, sh, cre) + li * df * df * cre * mix(.10, 1., smoothstep(.05, .75, hy)) * S.w2.z; e = mix(e, S.fogCol.rgb * .8, .05 + .16 * k + .45 * exp(-hy * 12));
+    float fl = S.w3.w; { float2 b = float2(sin(floor(t * .7) * 91.7) * .7 * L, H * .42); e += float3(1.1, .82, .58) * fl * exp(-length_squared((q - b) / (H * .40))) * (.2 + cre) * 2.4; }
+    c = mix(c, e, a); }
+  return c;
+}
+static float3 skyc(float3 d, constant Frame& F, constant WU& S) { float3 c = k_day(d, S.w0.rgb, S.w1.rgb, S.sunCol.rgb, .30, F, S); float st = sat(1 - S.w1.b * 4.5); if (st > 0 && S.misc.w < .5) c += k_stars(d, 1.6, F.t) * st * smoothstep(.0, .3, d.y); c = mix(c, S.fogCol.rgb, smoothstep(.10, -.01, d.y) * .75); c = wall(d, c, F, S); float cl = fbm(float3(d.x * 2.2 + F.t * .22, d.y * 3.2, d.z * 2.2 - F.t * .12), 4); float3 in = S.fogCol.rgb * mix(1.25, .22, smoothstep(.30, .66, cl) * smoothstep(-.02, .30, d.y)) * mix(1., .55, smoothstep(.1, .9, d.y)); in *= 1 + 1.1 * pow(sat(dot(normalize(d.xz + 1e-4), float2(.55, -.83))), 6.) * exp(-abs(d.y) * 4); return mix(c, in, S.w2.w); }

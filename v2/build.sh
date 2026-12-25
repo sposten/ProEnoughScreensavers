@@ -16,13 +16,14 @@ for N in "${@:-$ALL}"; do for NAME in $N; do
   cp Engine/stage.metal "$S/Contents/Resources/" 2>/dev/null || true
   if grep -q "StoryScene" Savers/$NAME/Scene.swift; then cp Engine/kit.metal "$S/Contents/Resources/"; for K in $(grep -oE 'kit\.(model|points)\("[A-Za-z0-9]+"' Savers/$NAME/Scene.swift | sed 's/.*("//;s/"//' | sort -u); do cp Models/$K.kit Models/$K.far.kit "$S/Contents/Resources/"; done; fi
   SRC=(Engine/Gfx.swift Engine/Renderer.swift Engine/Stage.swift Engine/Kit.swift Savers/$NAME/Scene.swift)
+  if grep -q "WorldScene" Savers/$NAME/Scene.swift; then SRC=(Engine/Gfx.swift Engine/Renderer.swift Engine/Stage.swift Engine/World.swift Engine/Motion.swift Engine/Cast.swift Savers/$NAME/Scene.swift); rm -f "$S/Contents/Resources/stage.metal"; cp Engine/world.metal "$S/Contents/Resources/"; for K in $(grep -oE 'w\.model\("[A-Za-z0-9]+"' Savers/$NAME/Scene.swift | sed 's/.*("//;s/"//' | sort -u); do cp Models5/$K.mdl "$S/Contents/Resources/"; done; fi
   swiftc -swift-version 5 -O -wmo -parse-as-library -target arm64-apple-macos13.0 -o build/$NAME-shot "${SRC[@]}" Tools/shot.swift
   [ -n "${QUICK:-}" ] && continue
   for A in arm64 x86_64; do
     swiftc -swift-version 5 -O -wmo -parse-as-library -target $A-apple-macos13.0 -module-name $NAME -Xlinker -bundle -o $O/$A "${SRC[@]}" $O/SaverView.swift -framework ScreenSaver -framework Metal -framework QuartzCore -framework AppKit
   done
   lipo -create $O/arm64 $O/x86_64 -output "$S/Contents/MacOS/$NAME"
-  build/$NAME-shot "$S/Contents/Resources" $O/thumb 180 116 "$(cat Savers/$NAME/thumb.txt 2>/dev/null || echo 20)" >/dev/null
+  rm -rf $O/thumb; build/$NAME-shot "$S/Contents/Resources" $O/thumb 180 116 "$(cat Savers/$NAME/thumb.txt 2>/dev/null || echo 20)" >/dev/null
   cp $O/thumb/*.png "$S/Contents/Resources/thumbnail@2x.png"; sips -z 58 90 "$S/Contents/Resources/thumbnail@2x.png" --out "$S/Contents/Resources/thumbnail.png" >/dev/null
   codesign --force --sign - "$S"; echo "built $S ($(du -sh "$S" | cut -f1))"
 done; done
